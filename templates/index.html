@@ -1,128 +1,173 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="default">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Schrewizium</title>
   <style>
-    :root, [data-theme="dark"] {
-      --bg-rail: #141517;
-      --bg-sidebar: #1e1f22;
-      --bg-main: #26282c;
-      --bg-card: #1b1c20;
-      --bg-input: #141517;
-      --bg-hover: #2f3136;
-      --bg-active: #393c43;
-      --border: #32353b;
-      --text-main: #f2f3f5;
-      --text-muted: #949ba4;
+    /* DEFAULT THEME */
+    :root, [data-theme="default"] {
+      --bg-rail: #12151c;
+      --bg-sidebar: #181c26;
+      --bg-main: #1f2430;
+      --bg-card: #161a23;
+      --bg-input: #11141b;
+      --bg-hover: #272d3d;
+      --bg-active: #30384b;
+      --border: #2c3344;
+      --text-main: #f2f4f8;
+      --text-muted: #9aa3b2;
       --accent: #5865f2;
       --accent-hover: #4752c4;
-      --danger: #f23f43;
-      --success: #23a55a;
+      --accent-text: #ffffff;
+      --danger: #e5484d;
+      --success: #30a46c;
       --idle: #f0b232;
-      --dnd: #f23f43;
+      --dnd: #e5484d;
       --offline: #80848e;
-      --mention-bg: rgba(88, 101, 242, 0.16);
-      --reply-bar: rgba(242, 243, 245, 0.06);
+      --mention-bg: rgba(88, 101, 242, 0.18);
+      --reply-bar: rgba(255, 255, 255, 0.06);
       --flash-bg: rgba(88, 101, 242, 0.35);
     }
-    [data-theme="light"] {
-      --bg-rail: #e3e5e8;
-      --bg-sidebar: #f2f3f5;
-      --bg-main: #ffffff;
-      --bg-card: #f7f8fa;
-      --bg-input: #ebedef;
-      --bg-hover: #e6e8eb;
-      --bg-active: #dcdfe4;
-      --border: #d4d7dc;
-      --text-main: #060607;
-      --text-muted: #4e5058;
-      --accent: #5865f2;
-      --accent-hover: #4752c4;
-      --danger: #da373c;
-      --success: #1a8f49;
-      --idle: #d99b1e;
-      --dnd: #da373c;
-      --offline: #747f8d;
-      --mention-bg: rgba(88, 101, 242, 0.14);
-      --reply-bar: rgba(6, 6, 7, 0.05);
-      --flash-bg: rgba(88, 101, 242, 0.25);
+
+    /* VICTORIAN BURGUNDY */
+    [data-theme="burgundy"] {
+      --bg-rail: #16090d;
+      --bg-sidebar: #210e14;
+      --bg-main: #2a121a;
+      --bg-card: #1c0b10;
+      --bg-input: #14070b;
+      --bg-hover: #361721;
+      --bg-active: #461e2b;
+      --border: #4d2230;
+      --text-main: #f9eef1;
+      --text-muted: #c7a4ae;
+      --accent: #a8324e;
+      --accent-hover: #8f263f;
+      --accent-text: #ffffff;
+      --danger: #e5484d;
+      --success: #30a46c;
+      --idle: #e5a93b;
+      --dnd: #e5484d;
+      --offline: #8c6d76;
+      --mention-bg: rgba(168, 50, 78, 0.24);
+      --reply-bar: rgba(249, 238, 241, 0.07);
+      --flash-bg: rgba(168, 50, 78, 0.38);
     }
+
+    /* MIDNIGHT FROST */
+    [data-theme="frost"] {
+      --bg-rail: #09131d;
+      --bg-sidebar: #0e1c2b;
+      --bg-main: #132538;
+      --bg-card: #0c1824;
+      --bg-input: #081019;
+      --bg-hover: #19314a;
+      --bg-active: #203e5e;
+      --border: #25486b;
+      --text-main: #eef7ff;
+      --text-muted: #93b4d1;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-text: #06131f;
+      --danger: #f43f5e;
+      --success: #22c55e;
+      --idle: #facc15;
+      --dnd: #f43f5e;
+      --offline: #64829c;
+      --mention-bg: rgba(56, 189, 248, 0.18);
+      --reply-bar: rgba(238, 247, 255, 0.07);
+      --flash-bg: rgba(56, 189, 248, 0.32);
+    }
+
+    /* OBSIDIAN & GOLD (screen black, options gold, text white) */
+    [data-theme="obsidian_gold"] {
+      --bg-rail: #000000;
+      --bg-sidebar: #050505;
+      --bg-main: #000000;
+      --bg-card: #0a0a0a;
+      --bg-input: #050505;
+      --bg-hover: #17140a;
+      --bg-active: #241e0e;
+      --border: #3d3114;
+      --text-main: #ffffff;
+      --text-muted: #d8c89e;
+      --accent: #d4af37;
+      --accent-hover: #b89427;
+      --accent-text: #000000;
+      --danger: #e5484d;
+      --success: #30a46c;
+      --idle: #f0b232;
+      --dnd: #e5484d;
+      --offline: #7a725c;
+      --mention-bg: rgba(212, 175, 55, 0.22);
+      --reply-bar: rgba(212, 175, 55, 0.1);
+      --flash-bg: rgba(212, 175, 55, 0.35);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Inter, system-ui, sans-serif; }
     html, body {
       width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
       background: var(--bg-main); color: var(--text-main);
     }
 
-    /* BLACK & WHITE COMPASS SPLASH SCREEN */
+    /* COMPASS SPLASH SCREEN */
     .splash-screen {
       position: fixed; inset: 0; z-index: 90;
       background: #0b0b0c; color: #ffffff;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
       opacity: 1; transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-    .splash-screen.fade-out {
-      opacity: 0; visibility: hidden; pointer-events: none;
-    }
-    .compass-svg {
-      width: 96px; height: 96px;
-      filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.14));
-    }
-    .compass-needle {
-      transform-origin: 50px 50px;
-      animation: compassNorthToNorth 0.85s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
-    }
-    @keyframes compassNorthToNorth {
-      0%   { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .splash-label {
-      font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
+    .splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .compass-svg { width: 96px; height: 96px; filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.14)); }
+    .compass-needle { transform-origin: 50px 50px; animation: compassNorthToNorth 0.85s cubic-bezier(0.35, 0.05, 0.25, 1) infinite; }
+    @keyframes compassNorthToNorth { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .splash-label { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
 
     button { cursor: pointer; border: none; border-radius: 6px; font-weight: 600; transition: 0.15s; }
     input, textarea, select {
       background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border);
       border-radius: 6px; padding: 9px 11px; font-size: 16px; outline: none;
     }
-    @media (min-width: 769px) {
-      input, textarea, select { font-size: 14px; }
-    }
+    @media (min-width: 769px) { input, textarea, select { font-size: 14px; } }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+
     .app-shell {
-      display: grid; grid-template-columns: 260px 1fr 260px;
+      display: grid; grid-template-columns: 265px 1fr 260px;
       width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+      position: relative;
     }
     .sidebar {
       background: var(--bg-sidebar); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; height: 100%; min-height: 0;
+      display: flex; flex-direction: column; height: 100%; min-height: 0; z-index: 2;
     }
     .brand-bar {
       padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; font-weight: 800; letter-spacing: 0.6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; font-weight: 800; letter-spacing: 0.8px; flex-shrink: 0;
     }
-    .theme-btn { background: var(--bg-hover); color: var(--text-main); padding: 5px 9px; font-size: 12px; }
-    .nav-scroll { flex: 1; overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-scroll { flex: 1; overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 3px; }
     .nav-label {
       font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;
       padding: 10px 8px 4px; display: flex; justify-content: space-between; align-items: center;
     }
     .nav-item {
-      display: flex; align-items: center; justify-content: space-between; padding: 9px 10px;
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
       border-radius: 6px; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer;
     }
     .nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
     .nav-item.active { background: var(--bg-active); color: var(--text-main); font-weight: 600; }
+    [data-theme="obsidian_gold"] .nav-item.active { border-left: 3px solid var(--accent); color: var(--accent); }
+
     .badge { background: var(--danger); color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 4px; font-weight: 800; letter-spacing: 0.4px; }
+    .tag-pill { background: var(--bg-hover); color: var(--text-muted); font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; border: 1px solid var(--border); }
+
     .user-dock {
       background: var(--bg-rail); border-top: 1px solid var(--border); padding: 10px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
     .avatar-wrap { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
     .avatar {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
+      width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
       display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; object-fit: cover; flex-shrink: 0;
     }
     .status-dot {
@@ -133,31 +178,83 @@
     .status-idle { background: var(--idle); }
     .status-dnd { background: var(--dnd); }
     .status-invisible, .status-offline { background: var(--offline); }
+
     .main-area {
       display: flex; flex-direction: column; height: 100%; min-height: 0;
-      background: var(--bg-main); min-width: 0; position: relative;
+      background: var(--bg-main); min-width: 0; position: relative; z-index: 1;
     }
     .top-header {
       height: 52px; border-bottom: 1px solid var(--border); padding: 0 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+      position: relative; z-index: 15;
     }
+    .top-plus-btn {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-text);
+      font-size: 20px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .top-plus-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
+
+    .top-plus-menu {
+      position: absolute; top: 48px; right: 14px; width: 225px;
+      background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; box-shadow: 0 14px 32px rgba(0,0,0,0.5); z-index: 45;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .menu-opt {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      padding: 9px 10px; border-radius: 7px; background: transparent; color: var(--text-main);
+      font-size: 13px; font-weight: 600; text-align: left;
+    }
+    .menu-opt:hover:not(.locked) { background: var(--bg-hover); }
+    .menu-opt.locked { opacity: 0.55; cursor: not-allowed; }
+    [data-theme="obsidian_gold"] .menu-opt:not(.locked) { color: var(--accent); }
+
     .mobile-only-btn {
       display: none; background: var(--bg-hover); color: var(--text-main);
       padding: 6px 10px; font-size: 14px; border-radius: 6px; flex-shrink: 0;
     }
-    .drawer-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 35;
-    }
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); z-index: 35; }
     .drawer-backdrop.open { display: block; }
-    .content-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; -webkit-overflow-scrolling: touch; }
+
+    .content-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 86px;
+      display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch;
+      position: relative; z-index: 2;
+    }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .row { display: flex; gap: 8px; align-items: center; }
-    .btn-primary { background: var(--accent); color: #fff; padding: 9px 14px; }
+
+    .btn-primary { background: var(--accent); color: var(--accent-text); padding: 9px 14px; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-danger { background: var(--danger); color: #fff; padding: 7px 11px; font-size: 12px; }
     .btn-ghost { background: var(--bg-hover); color: var(--text-main); padding: 7px 11px; font-size: 12px; }
+    [data-theme="obsidian_gold"] .btn-ghost { color: var(--accent); border: 1px solid var(--border); }
+
     .err-text { color: var(--danger); font-size: 13px; font-weight: 600; margin-top: 6px; }
     .ok-text { color: var(--success); font-size: 13px; font-weight: 600; margin-top: 6px; }
+
+    /* DEFAULT ALPINE FOREST + GIFT FOOTER */
+    .alpine-footer-decor {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 74px;
+      pointer-events: none; z-index: 1; overflow: hidden;
+      display: none;
+    }
+    [data-theme="default"] .alpine-footer-decor { display: block; }
+
+    .gift-box-widget {
+      position: absolute; bottom: 10px; right: 18px; pointer-events: auto;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: rgba(18, 21, 28, 0.88); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 10px; cursor: not-allowed;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .gift-caption {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    /* MESSAGES */
     .msg-row {
       position: relative; display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; transition: background 0.3s;
     }
@@ -170,42 +267,38 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 5;
     }
     .msg-row:hover .msg-actions, .msg-row:focus-within .msg-actions { display: flex; }
-    .msg-act-btn {
-      background: transparent; color: var(--text-muted); padding: 4px 7px; font-size: 11px; border-radius: 4px;
-    }
+    .msg-act-btn { background: transparent; color: var(--text-muted); padding: 4px 7px; font-size: 11px; border-radius: 4px; }
     .msg-act-btn:hover { background: var(--bg-hover); color: var(--text-main); }
     .msg-act-btn.del:hover { color: var(--danger); }
-    .emoji-picker-row {
-      display: none; gap: 3px; margin-top: 4px; flex-wrap: wrap;
-    }
+
+    .emoji-picker-row { display: none; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
     .emoji-picker-row.open { display: flex; }
-    .emoji-pick-btn {
-      background: var(--bg-sidebar); border: 1px solid var(--border); padding: 3px 6px;
-      border-radius: 6px; font-size: 13px;
-    }
-    .emoji-pick-btn:hover { background: var(--bg-hover); }
-    .reactions-bar {
-      display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px;
-    }
+    .emoji-pick-btn { background: var(--bg-sidebar); border: 1px solid var(--border); padding: 3px 6px; border-radius: 6px; font-size: 13px; }
+    .reactions-bar { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
     .reaction-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
       border-radius: 99px; font-size: 12px; background: var(--bg-card);
       border: 1px solid var(--border); color: var(--text-main);
     }
-    .reaction-pill.active {
-      background: rgba(88, 101, 242, 0.22); border-color: var(--accent);
-    }
+    .reaction-pill.active { background: rgba(88, 101, 242, 0.22); border-color: var(--accent); }
     .msg-image {
       display: block; max-width: min(320px, 100%); max-height: 260px;
       border-radius: 8px; margin-top: 6px; border: 1px solid var(--border);
       object-fit: cover; cursor: pointer;
     }
+    .file-card {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 6px;
+      padding: 8px 12px; border-radius: 8px; background: var(--bg-sidebar);
+      border: 1px solid var(--border); color: var(--text-main); text-decoration: none;
+      font-size: 13px; max-width: 100%;
+    }
+    .file-card:hover { border-color: var(--accent); }
+
     .reply-quote {
       display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted);
       background: var(--reply-bar); border-left: 2px solid var(--accent); padding: 4px 8px;
       border-radius: 4px; margin-bottom: 4px; cursor: pointer; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
     }
-    .reply-quote:hover { color: var(--text-main); background: var(--bg-hover); }
     .msg-body { flex: 1; min-width: 0; }
     .msg-meta { display: flex; align-items: baseline; gap: 8px; font-size: 13px; flex-wrap: wrap; }
     .msg-author { font-weight: 700; cursor: pointer; }
@@ -213,23 +306,27 @@
     .msg-time { font-size: 11px; color: var(--text-muted); }
     .msg-edited { font-size: 11px; color: var(--text-muted); font-style: italic; }
     .msg-text { font-size: 14px; margin-top: 3px; word-break: break-word; white-space: pre-wrap; line-height: 1.4; }
-    .mention-pill {
-      background: rgba(88, 101, 242, 0.25); color: #c9d0ff; padding: 0 4px; border-radius: 3px; font-weight: 600;
-    }
-    [data-theme="light"] .mention-pill { color: #3c47c4; }
+    .mention-pill { background: rgba(88, 101, 242, 0.25); color: #c9d0ff; padding: 0 4px; border-radius: 3px; font-weight: 600; }
+    [data-theme="obsidian_gold"] .mention-pill { background: rgba(212, 175, 55, 0.25); color: var(--accent); }
+
     .composer-wrap {
       border-top: 1px solid var(--border); padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-      flex-shrink: 0; position: relative; background: var(--bg-main);
+      flex-shrink: 0; position: relative; background: var(--bg-main); z-index: 4;
     }
     .composer-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--bg-sidebar); border: 1px solid var(--border); border-bottom: none;
       border-radius: 8px 8px 0 0; padding: 6px 12px; font-size: 12px; color: var(--text-muted);
     }
-    .img-preview-thumb {
-      width: 34px; height: 34px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border);
-    }
+    .img-preview-thumb { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); }
     .chat-composer { display: flex; gap: 8px; align-items: center; }
+    .plus-attach-btn {
+      width: 38px; height: 38px; border-radius: 8px; background: var(--bg-hover);
+      color: var(--text-main); font-size: 20px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    [data-theme="obsidian_gold"] .plus-attach-btn { color: var(--accent); border: 1px solid var(--border); }
+
     .mention-popup {
       position: absolute; bottom: calc(100% + 4px); left: 12px; right: 12px; max-height: 200px;
       overflow-y: auto; background: var(--bg-sidebar); border: 1px solid var(--border);
@@ -239,19 +336,53 @@
       display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
       border-radius: 6px; cursor: pointer; font-size: 13px;
     }
-    .mention-item:hover, .mention-item.selected { background: var(--accent); color: #fff; }
-    .mention-item.selected span, .mention-item:hover span { color: rgba(255,255,255,0.85) !important; }
-    .typing-bar { font-size: 12px; color: var(--text-muted); padding: 2px 14px 4px; min-height: 18px; flex-shrink: 0; }
+    .mention-item:hover, .mention-item.selected { background: var(--accent); color: var(--accent-text); }
+    .typing-bar { font-size: 12px; color: var(--text-muted); padding: 2px 14px 4px; min-height: 18px; flex-shrink: 0; z-index: 3; }
+
     .right-panel {
       background: var(--bg-sidebar); border-left: 1px solid var(--border);
-      height: 100%; min-height: 0; overflow-y: auto; padding: 14px;
+      height: 100%; min-height: 0; overflow-y: auto; padding: 14px; z-index: 2;
     }
+
+    /* CHESS BOARD */
+    .chess-board {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      width: min(360px, 100%); aspect-ratio: 1 / 1;
+      border: 2px solid var(--border); border-radius: 8px; overflow: hidden;
+      user-select: none;
+    }
+    .chess-sq {
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(22px, 5vw, 32px); cursor: pointer; position: relative;
+    }
+    .chess-sq.light { background: #d9d2c5; color: #111; }
+    .chess-sq.dark { background: #6b7b5e; color: #111; }
+    [data-theme="obsidian_gold"] .chess-sq.light { background: #e8dec3; }
+    [data-theme="obsidian_gold"] .chess-sq.dark { background: #5c4b22; }
+    .chess-sq.selected { outline: 3px solid #f59e0b; outline-offset: -3px; background: rgba(245, 158, 11, 0.45) !important; }
+    .chess-sq.last-move { box-shadow: inset 0 0 0 3px rgba(56, 189, 248, 0.7); }
+    .chess-dot {
+      width: 12px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, 0.35);
+      position: absolute; pointer-events: none;
+    }
+    .piece-w { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 1px #000; }
+    .piece-b { color: #121214; text-shadow: 0 1px 1px rgba(255,255,255,0.45); }
+
+    /* THEME CARDS IN SETTINGS */
+    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .theme-choice {
+      padding: 10px; border-radius: 8px; border: 2px solid var(--border);
+      background: var(--bg-input); color: var(--text-main); text-align: left;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .theme-choice.active { border-color: var(--accent); }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex;
       align-items: center; justify-content: center; z-index: 50; padding: 12px;
     }
     .modal-card {
-      width: 460px; max-width: 100%; max-height: 90dvh; overflow-y: auto; background: var(--bg-sidebar);
+      width: 470px; max-width: 100%; max-height: 90dvh; overflow-y: auto; background: var(--bg-sidebar);
       border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
     }
     .popout-card {
@@ -260,13 +391,10 @@
       box-shadow: 0 18px 44px rgba(0,0,0,0.55);
     }
     .profile-banner { height: 74px; background: #2b2d31; }
-    .popout-avatar-row {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      margin-top: -28px; padding: 0 14px;
-    }
+    .popout-avatar-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -28px; padding: 0 14px; }
     .popout-avatar {
       width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--bg-sidebar);
-      background: var(--accent); color: #fff; display: flex; align-items: center;
+      background: var(--accent); color: var(--accent-text); display: flex; align-items: center;
       justify-content: center; font-size: 20px; font-weight: 800; object-fit: cover; overflow: hidden;
     }
     .notif-toast {
@@ -278,18 +406,12 @@
       position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 6px;
       padding: 8px 11px; margin-bottom: 6px; cursor: pointer; background: var(--bg-input);
     }
-    .poll-bar-wrap:hover { border-color: var(--accent); }
-    .poll-bar-fill {
-      position: absolute; inset: 0 auto 0 0; background: rgba(88, 101, 242, 0.24); pointer-events: none;
-    }
-    .poll-bar-content {
-      position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
-    }
+    .poll-bar-fill { position: absolute; inset: 0 auto 0 0; background: rgba(88, 101, 242, 0.24); pointer-events: none; }
+    .poll-bar-content { position: relative; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
     .hidden { display: none !important; }
 
-    /* Tablet layout */
     @media (max-width: 1024px) and (min-width: 769px) {
-      .app-shell { grid-template-columns: 230px 1fr; }
+      .app-shell { grid-template-columns: 235px 1fr; }
       .right-panel {
         position: fixed; top: 0; right: 0; bottom: 0; width: 270px; z-index: 40;
         transform: translateX(100%); transition: transform 0.22s ease;
@@ -298,11 +420,9 @@
       #btnToggleMembers { display: inline-flex; }
     }
 
-    /* Mobile phone layout */
     @media (max-width: 768px) {
       .app-shell { grid-template-columns: 1fr; }
       .mobile-only-btn { display: inline-flex; align-items: center; justify-content: center; }
-      #headerSub { display: none; }
       .sidebar {
         position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 84vw;
         height: 100dvh; z-index: 40; transform: translateX(-100%); transition: transform 0.22s ease;
@@ -315,10 +435,7 @@
         box-shadow: -8px 0 28px rgba(0,0,0,0.5);
       }
       .right-panel.open { transform: translateX(0); }
-      .msg-actions {
-        position: static; display: flex; margin-top: 6px; width: fit-content;
-        box-shadow: none; background: var(--bg-card);
-      }
+      .msg-actions { position: static; display: flex; margin-top: 6px; width: fit-content; box-shadow: none; background: var(--bg-card); }
       .msg-row { flex-wrap: wrap; }
       .msg-body { width: calc(100% - 46px); flex: none; }
       .msg-actions { margin-left: 46px; }
@@ -326,7 +443,7 @@
   </style>
 </head>
 <body>
-  <!-- BLACK & WHITE COMPASS SPLASH SCREEN -->
+  <!-- COMPASS SPLASH SCREEN -->
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
     <svg class="compass-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="50" r="45" stroke="#ffffff" stroke-width="2.5" />
@@ -335,8 +452,6 @@
       <text x="50" y="89" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" opacity="0.7">S</text>
       <text x="14" y="53" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" opacity="0.7">W</text>
       <text x="86" y="53" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" opacity="0.7">E</text>
-
-      <!-- Needle spinning rapidly from North (0deg) to North (360deg) -->
       <g class="compass-needle">
         <polygon points="50,18 56.5,50 43.5,50" fill="#ffffff" />
         <polygon points="50,82 56.5,50 43.5,50" fill="#18181b" stroke="#ffffff" stroke-width="1.2" />
@@ -362,7 +477,7 @@
     </div>
   </div>
 
-  <!-- DISCORD-STYLE USER PROFILE POPOUT -->
+  <!-- USER PROFILE POPOUT -->
   <div id="userPopoutModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUserPopout()">
     <div id="userPopoutCard" class="popout-card"></div>
   </div>
@@ -383,7 +498,7 @@
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div>
           <label style="font-size:12px; font-weight:700; color:var(--text-muted);">USERNAME</label>
-          <input id="authUsername" style="width:100%; margin-top:4px;" placeholder="e.g. Mahtaab" oninput="validateUsernameLive(this.value, 'authError')" onkeydown="if(event.key==='Enter') submitAuth()" />
+          <input id="authUsername" style="width:100%; margin-top:4px;" placeholder="e.g. sylverost" oninput="validateUsernameLive(this.value, 'authError')" onkeydown="if(event.key==='Enter') submitAuth()" />
         </div>
         <div>
           <label style="font-size:12px; font-weight:700; color:var(--text-muted);">PASSWORD</label>
@@ -395,16 +510,59 @@
     </div>
   </div>
 
-  <!-- PROFILE, SETTINGS & BACKUP MODAL -->
+  <!-- SETTINGS MODAL (WITH APPEARANCE THEMES) -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card" style="padding: 18px;">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h3>Settings</h3>
+        <button class="btn-ghost" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.6px;">Appearance</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Choose your Schrewizium atmosphere.</p>
+      <div class="theme-grid">
+        <button id="themeBtn_default" class="theme-choice" onclick="setTheme('default')">
+          <strong>Default</strong>
+          <span style="font-size:11px; color:var(--text-muted);">Alpine forest &amp; gift preview</span>
+        </button>
+        <button id="themeBtn_burgundy" class="theme-choice" onclick="setTheme('burgundy')">
+          <strong>Victorian Burgundy</strong>
+          <span style="font-size:11px; color:var(--text-muted);">Deep crimson parlour</span>
+        </button>
+        <button id="themeBtn_frost" class="theme-choice" onclick="setTheme('frost')">
+          <strong>Midnight Frost</strong>
+          <span style="font-size:11px; color:var(--text-muted);">Glacial midnight blue</span>
+        </button>
+        <button id="themeBtn_obsidian_gold" class="theme-choice" onclick="setTheme('obsidian_gold')">
+          <strong style="color:#d4af37;">Obsidian &amp; Gold</strong>
+          <span style="font-size:11px; color:#ffffff;">Black screen, gold options, white text</span>
+        </button>
+      </div>
+      <div class="card" style="margin-top:14px; padding:10px;">
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted);">NOTIFICATIONS</div>
+        <div style="font-size:12px; margin-top:4px;">Church bell chime rings automatically whenever someone @mentions you.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE & PFP UPLOAD MODAL -->
   <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-card">
       <div id="profileBannerPreview" class="profile-banner"></div>
       <div style="padding: 16px;">
         <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-          <h3>Discord-Style Profile & Backup</h3>
+          <h3>Profile &amp; Avatar</h3>
           <button class="btn-ghost" onclick="closeProfileModal()">✕</button>
         </div>
         <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label style="font-size:11px; font-weight:700; color:var(--text-muted);">PROFILE PICTURE (PICK FROM EXPLORER OR PASTE URL)</label>
+            <div class="row" style="margin-top:4px;">
+              <img id="profAvatarPreview" src="" class="avatar" style="display:none;" alt="" />
+              <input id="profAvatarFile" type="file" accept="image/*" class="hidden" onchange="handleAvatarFileSelected(event)" />
+              <button class="btn-ghost" onclick="document.getElementById('profAvatarFile').click()">+ Choose Picture</button>
+              <input id="profAvatar" style="flex:1; min-width:0;" placeholder="Or paste image URL..." oninput="syncAvatarPreview(this.value)" />
+            </div>
+          </div>
           <div>
             <label style="font-size:11px; font-weight:700; color:var(--text-muted);">USERNAME (UNIQUE)</label>
             <input id="profUsername" style="width:100%; margin-top:3px;" oninput="validateUsernameLive(this.value, 'profError')" />
@@ -439,15 +597,11 @@
             <input id="profPronouns" style="width:100%; margin-top:3px;" placeholder="he/him, she/her, they/them..." maxlength="30" />
           </div>
           <div>
-            <label style="font-size:11px; font-weight:700; color:var(--text-muted);">AVATAR IMAGE URL</label>
-            <input id="profAvatar" style="width:100%; margin-top:3px;" placeholder="https://..." />
-          </div>
-          <div>
             <label style="font-size:11px; font-weight:700; color:var(--text-muted);">ABOUT ME</label>
             <textarea id="profBio" rows="2" style="width:100%; margin-top:3px;" placeholder="Write a short bio..." maxlength="200"></textarea>
           </div>
           <div class="card" style="padding:10px;">
-            <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">DATABASE BACKUP (SURVIVES RENDER REDEPLOYS)</div>
+            <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">DATABASE BACKUP</div>
             <div class="row">
               <button class="btn-ghost" style="flex:1;" onclick="downloadBackup()">Download JSON</button>
               <button class="btn-ghost" style="flex:1;" onclick="document.getElementById('backupFileInput').click()">Restore JSON</button>
@@ -464,28 +618,39 @@
     </div>
   </div>
 
-  <!-- CREATE GROUP CHAT MODAL -->
+  <!-- CREATE PRIVATE GROUP CHAT MODAL -->
   <div id="gcModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeGCModal()">
     <div class="modal-card" style="padding: 18px;">
       <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <h3>Create Group Chat</h3>
+        <h3>Create Private Group Chat</h3>
         <button class="btn-ghost" onclick="closeGCModal()">✕</button>
       </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+        Hall is the sole public room. Custom group chats are private and invite-only.
+      </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <div>
           <label style="font-size:11px; font-weight:700; color:var(--text-muted);">GROUP NAME</label>
-          <input id="gcNameInput" style="width:100%; margin-top:3px;" placeholder="e.g. squad-chat" maxlength="30" />
+          <input id="gcNameInput" style="width:100%; margin-top:3px;" placeholder="e.g. war-council" maxlength="30" />
         </div>
-        <label class="row" style="font-size:13px; cursor:pointer;">
-          <input id="gcPublicCheck" type="checkbox" checked onchange="toggleGCMemberPicker()" />
-          <span>Public room (everyone on Schrewizium can join)</span>
-        </label>
-        <div id="gcMemberPicker" class="hidden">
-          <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">SELECT FRIENDS TO ADD</div>
-          <div id="gcFriendCheckboxes" style="max-height:140px; overflow-y:auto; display:flex; flex-direction:column; gap:4px;"></div>
+        <div>
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">ADD MEMBERS</div>
+          <div id="gcFriendCheckboxes" style="max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:4px;"></div>
         </div>
-        <button class="btn-primary" onclick="submitCreateGC()">Create Group Chat</button>
+        <button class="btn-primary" onclick="submitCreateGC()">Create Private GC</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ADD MEMBERS TO EXISTING PRIVATE GC MODAL -->
+  <div id="addMemberModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAddMemberModal()">
+    <div class="modal-card" style="padding: 18px;">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h3>Add People to Private GC</h3>
+        <button class="btn-ghost" onclick="closeAddMemberModal()">✕</button>
+      </div>
+      <div id="addMemberList" style="max-height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+      <button class="btn-primary" style="width:100%;" onclick="submitAddMembers()">Add Selected</button>
     </div>
   </div>
 
@@ -494,12 +659,10 @@
     <aside id="leftSidebar" class="sidebar">
       <div class="brand-bar">
         <span>SCHREWIZIUM</span>
-        <div class="row" style="gap:6px;">
-          <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">Light Mode</button>
-          <button class="mobile-only-btn" style="padding:4px 8px;" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <button class="mobile-only-btn" style="padding:4px 8px;" onclick="closeAllDrawers()">✕</button>
       </div>
       <div class="nav-scroll">
+        <div class="nav-label"><span>Spaces</span></div>
         <div id="navFriends" class="nav-item active" onclick="switchView('friends','friends')">
           <span>Friends</span>
           <span id="reqBadge" class="badge hidden">0</span>
@@ -507,9 +670,15 @@
         <div id="navBulletin" class="nav-item" onclick="switchView('bulletin','bulletin')"><span>Bulletin Board</span></div>
         <div id="navPolls" class="nav-item" onclick="switchView('polls','polls')"><span>Polls</span></div>
 
+        <div class="nav-label"><span>Minigames</span></div>
+        <div id="navChess" class="nav-item" onclick="switchView('chess','chess')">
+          <span>♟️ Chess</span>
+          <span id="chessBadge" class="badge hidden">0</span>
+        </div>
+
         <div class="nav-label">
           <span>Group Chats</span>
-          <button class="btn-ghost" style="padding:2px 7px;" onclick="openGCModal()">+</button>
+          <button class="btn-ghost" style="padding:2px 7px;" onclick="openGCModal()" title="New Private GC">+</button>
         </div>
         <div id="gcList"></div>
 
@@ -536,26 +705,88 @@
         <div class="row" style="min-width:0;">
           <button id="btnToggleNav" class="mobile-only-btn" onclick="toggleDrawer('left')">☰</button>
           <strong id="headerTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Friends</strong>
+          <div id="headerRoomActions" class="row" style="gap:6px;"></div>
         </div>
         <div class="row">
-          <button id="soundToggleBtn" class="btn-ghost" onclick="toggleSound()">🔔 Sound On</button>
-          <span id="headerSub" style="font-size:12px; color:var(--text-muted);">Live Server Sync</span>
           <button id="btnToggleMembers" class="mobile-only-btn" onclick="toggleDrawer('right')">👥</button>
+          <button id="topPlusBtn" class="top-plus-btn" onclick="toggleTopPlusMenu(event)" title="Quick Menu">+</button>
+        </div>
+
+        <!-- TOP RIGHT '+' DROPDOWN MENU -->
+        <div id="topPlusMenu" class="top-plus-menu hidden" onclick="event.stopPropagation()">
+          <button class="menu-opt" onclick="closeTopPlusMenu(); openSettingsModal()">
+            <span>⚙️ Settings</span>
+            <span style="font-size:11px; color:var(--text-muted);">Themes</span>
+          </button>
+          <button class="menu-opt" onclick="closeTopPlusMenu(); switchView('bulletin','bulletin')">
+            <span>📝 New Forum</span>
+          </button>
+          <button class="menu-opt locked" disabled title="Locked for a future update">
+            <span>🔒 Account</span>
+            <span class="tag-pill">LOCKED</span>
+          </button>
+          <button class="menu-opt locked" disabled title="Locked for a future update">
+            <span>🔒 Community Hub</span>
+            <span class="tag-pill">LOCKED</span>
+          </button>
         </div>
       </header>
 
       <div id="centerScroll" class="content-scroll"></div>
 
+      <!-- DEFAULT THEME ALPINE FOREST & LOCKED GIFT -->
+      <div class="alpine-footer-decor" aria-hidden="true">
+        <svg viewBox="0 0 1200 74" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+          <!-- Distant silhouette hills -->
+          <path d="M0,74 L0,48 L95,28 L190,50 L310,24 L440,52 L580,26 L720,49 L860,22 L1010,48 L1130,30 L1200,45 L1200,74 Z" fill="#131922" opacity="0.85" />
+          <!-- Mini alpine pine trees along the bottom -->
+          <g fill="#0e1f1a">
+            <polygon points="35,74 52,32 69,74" />
+            <polygon points="40,56 52,24 64,56" />
+            <polygon points="88,74 102,40 116,74" />
+            <polygon points="165,74 185,26 205,74" />
+            <polygon points="171,54 185,18 199,54" />
+            <polygon points="245,74 260,38 275,74" />
+            <polygon points="340,74 358,30 376,74" />
+            <polygon points="420,74 434,42 448,74" />
+            <polygon points="515,74 535,28 555,74" />
+            <polygon points="521,55 535,20 549,55" />
+            <polygon points="615,74 630,39 645,74" />
+            <polygon points="710,74 728,31 746,74" />
+            <polygon points="805,74 820,42 835,74" />
+            <polygon points="895,74 915,27 935,74" />
+            <polygon points="901,55 915,19 929,55" />
+            <polygon points="985,74 1000,38 1015,74" />
+          </g>
+        </svg>
+        <!-- Red gift with white stripes (locked) -->
+        <div class="gift-box-widget" title="Locked until upcoming drop">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <!-- Red box -->
+            <rect x="5" y="13" width="26" height="19" rx="2.5" fill="#dc2626" />
+            <!-- Red lid -->
+            <rect x="3" y="9" width="30" height="5" rx="1.5" fill="#ef4444" />
+            <!-- White vertical & horizontal stripes -->
+            <rect x="15.5" y="9" width="5" height="23" fill="#ffffff" />
+            <rect x="5" y="20" width="26" height="4" fill="#ffffff" />
+            <!-- White ribbon bow -->
+            <path d="M18 9 C13 3, 8 6, 13 9 Z" fill="#ffffff" />
+            <path d="M18 9 C23 3, 28 6, 23 9 Z" fill="#ffffff" />
+          </svg>
+          <span class="gift-caption">🔒 Gift Upcoming</span>
+        </div>
+      </div>
+
       <div id="typingBar" class="typing-bar hidden"></div>
       <div id="composerWrap" class="composer-wrap hidden">
         <div id="mentionPopup" class="mention-popup hidden"></div>
 
-        <div id="imageBanner" class="composer-banner hidden">
+        <div id="attachBanner" class="composer-banner hidden">
           <div class="row" style="gap:8px; min-width:0;">
-            <img id="imagePreviewThumb" src="" class="img-preview-thumb" alt="" />
-            <span id="imageBannerLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Image attached</span>
+            <img id="imagePreviewThumb" src="" class="img-preview-thumb hidden" alt="" />
+            <span id="attachBannerLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Attachment ready</span>
           </div>
-          <button class="msg-act-btn" onclick="clearPendingImage()">✕</button>
+          <button class="msg-act-btn" onclick="clearPendingAttachment()">✕</button>
         </div>
         <div id="replyBar" class="composer-banner hidden">
           <span id="replyLabel">Replying to @user</span>
@@ -566,9 +797,9 @@
           <button class="msg-act-btn" onclick="cancelEdit()">Cancel</button>
         </div>
         <div class="chat-composer">
-          <input id="chatImageFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageFileSelected(event)" />
-          <button class="btn-ghost" style="padding:9px 11px; font-size:15px;" title="Attach image file" onclick="document.getElementById('chatImageFileInput').click()">🖼️</button>
-          <input id="chatInput" style="flex:1; min-width:0;" placeholder="Message or paste image URL... (@ to mention)" onkeydown="handleComposerKey(event)" oninput="handleComposerInput()" />
+          <input id="chatFileInput" type="file" class="hidden" onchange="handleChatFileSelected(event)" />
+          <button class="plus-attach-btn" title="Attach image or file" onclick="document.getElementById('chatFileInput').click()">+</button>
+          <input id="chatInput" style="flex:1; min-width:0;" placeholder="Message, paste image URL, or attach file... (@ to mention)" onkeydown="handleComposerKey(event)" oninput="handleComposerInput()" />
           <button id="composerSubmitBtn" class="btn-primary" onclick="submitChatAction()">Send</button>
         </div>
       </div>
@@ -576,7 +807,7 @@
 
     <aside id="rightPanel" class="right-panel">
       <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-        <span style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Members & Directory</span>
+        <span style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Members &amp; Directory</span>
         <button class="mobile-only-btn" style="padding:3px 8px;" onclick="closeAllDrawers()">✕</button>
       </div>
       <div id="rightMemberList" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -586,6 +817,11 @@
   <script>
     const QUICK_EMOJIS = ["👍", "❤️", "😂", "🔥", "👀", "🫡"];
     const IMAGE_URL_RE = /^https?:\/\/\S+\.(?:png|jpe?g|gif|webp)(?:\?\S*)?$/i;
+    const PIECE_UNICODE = {
+      wK: "♔", wQ: "♕", wR: "♖", wB: "♗", wN: "♘", wP: "♙",
+      bK: "♚", bQ: "♛", bR: "♜", bB: "♝", bN: "♞", bP: "♟"
+    };
+
     let authMode = "register";
     let currentKind = "friends";
     let currentTarget = "friends";
@@ -595,15 +831,22 @@
     let replyingTo = null;
     let editingMsg = null;
     let pendingImageSrc = "";
+    let pendingFileObj = null;
+    let pendingAvatarDataUrl = null;
     let mentionCandidates = [];
     let mentionSelectedIdx = 0;
     let splashDismissed = false;
     let openEmojiMsgId = null;
-    let soundEnabled = localStorage.getItem("schrewizium_sound") !== "off";
     let lastIncomingCount = null;
     let lastIncomingReqCount = null;
+    let lastMentionAlertKey = null;
     let pendingToastTarget = null;
     let toastTimer = null;
+
+    // Chess local selection state
+    let activeChessGameId = null;
+    let selectedSquare = null; // [r, c]
+    let validSquares = []; // [[r, c], ...]
 
     function dismissSplash() {
       if (splashDismissed) return;
@@ -614,44 +857,84 @@
       setTimeout(() => el.classList.add("hidden"), 380);
     }
 
-    function openLightbox(src) {
-      if (!src) return;
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("imageLightbox").classList.remove("hidden");
-    }
-    function closeLightbox() {
-      document.getElementById("imageLightbox").classList.add("hidden");
-      document.getElementById("lightboxImg").src = "";
+    /* CHURCH BELL CHIME ON @MENTION */
+    function playChurchBellChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        // Layered bell partials (fundamental, octave, minor third, fifth, upper chime)
+        const partials = [
+          { freq: 523.25, gain: 0.16, dur: 2.2 },  // C5
+          { freq: 1046.5, gain: 0.09, dur: 1.8 },  // C6
+          { freq: 622.25, gain: 0.07, dur: 1.5 },  // Eb5
+          { freq: 783.99, gain: 0.08, dur: 1.9 },  // G5
+          { freq: 1567.98, gain: 0.04, dur: 1.1 }  // G6
+        ];
+        partials.forEach(p => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(p.freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(p.gain, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + p.dur + 0.05);
+        });
+      } catch (e) {}
     }
 
-    function setPendingImage(src, labelText) {
-      pendingImageSrc = src || "";
-      const banner = document.getElementById("imageBanner");
-      const thumb = document.getElementById("imagePreviewThumb");
-      const label = document.getElementById("imageBannerLabel");
-      if (!pendingImageSrc) {
-        banner.classList.add("hidden");
-        thumb.src = "";
-        return;
-      }
-      thumb.src = pendingImageSrc;
-      label.textContent = labelText || "Image attached";
-      banner.classList.remove("hidden");
+    /* THEMES */
+    function applySavedTheme() {
+      const saved = localStorage.getItem("schrewizium_theme") || "default";
+      document.documentElement.setAttribute("data-theme", saved);
+      ["default", "burgundy", "frost", "obsidian_gold"].forEach(t => {
+        const btn = document.getElementById("themeBtn_" + t);
+        if (btn) btn.classList.toggle("active", t === saved);
+      });
+    }
+    function setTheme(themeName) {
+      localStorage.setItem("schrewizium_theme", themeName);
+      applySavedTheme();
     }
 
-    function clearPendingImage() {
-      document.getElementById("chatImageFileInput").value = "";
-      setPendingImage("", "");
+    /* TOP RIGHT '+' MENU */
+    function toggleTopPlusMenu(e) {
+      e.stopPropagation();
+      document.getElementById("topPlusMenu").classList.toggle("hidden");
+    }
+    function closeTopPlusMenu() {
+      document.getElementById("topPlusMenu").classList.add("hidden");
+    }
+    document.addEventListener("click", () => closeTopPlusMenu());
+
+    function openSettingsModal() {
+      closeAllDrawers();
+      applySavedTheme();
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.add("hidden");
     }
 
-    function handleImageFileSelected(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+    /* ATTACHMENTS IN CHAT (+ BUTTON FOR IMAGES OR FILES) */
+    function clearPendingAttachment() {
+      pendingImageSrc = "";
+      pendingFileObj = null;
+      document.getElementById("chatFileInput").value = "";
+      document.getElementById("attachBanner").classList.add("hidden");
+      document.getElementById("imagePreviewThumb").classList.add("hidden");
+      document.getElementById("imagePreviewThumb").src = "";
+    }
+
+    function compressImageDataUrl(rawDataUrl, maxDim = 960, quality = 0.78) {
+      return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 960;
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
@@ -666,46 +949,84 @@
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          setPendingImage(dataUrl, file.name);
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
         };
-        img.src = reader.result;
+        img.src = rawDataUrl;
+      });
+    }
+
+    function handleChatFileSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const result = String(reader.result || "");
+        const banner = document.getElementById("attachBanner");
+        const thumb = document.getElementById("imagePreviewThumb");
+        const label = document.getElementById("attachBannerLabel");
+
+        if (file.type.startsWith("image/")) {
+          const compressed = await compressImageDataUrl(result, 960, 0.78);
+          pendingImageSrc = compressed;
+          pendingFileObj = null;
+          thumb.src = compressed;
+          thumb.classList.remove("hidden");
+          label.textContent = `Image: ${file.name}`;
+          banner.classList.remove("hidden");
+        } else {
+          if (file.size > 950 * 1024) {
+            alert("File must be under 950 KB.");
+            clearPendingAttachment();
+            return;
+          }
+          pendingImageSrc = "";
+          pendingFileObj = {
+            name: file.name,
+            data: result,
+            mime: file.type || "application/octet-stream",
+            size: file.size,
+          };
+          thumb.classList.add("hidden");
+          label.textContent = `📎 File: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+          banner.classList.remove("hidden");
+        }
       };
       reader.readAsDataURL(file);
     }
 
-    function playNotifChime() {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(740, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.09);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.19);
-      } catch (e) {}
+    /* AVATAR FILE UPLOAD IN PROFILE */
+    function syncAvatarPreview(src) {
+      const img = document.getElementById("profAvatarPreview");
+      if (src) {
+        img.src = src;
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
     }
 
-    function applySoundState() {
-      const btn = document.getElementById("soundToggleBtn");
-      if (btn) btn.textContent = soundEnabled ? "🔔 Sound On" : "🔕 Muted";
+    function handleAvatarFileSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const compressed = await compressImageDataUrl(String(reader.result || ""), 256, 0.82);
+        pendingAvatarDataUrl = compressed;
+        document.getElementById("profAvatar").value = "(Uploaded image ready)";
+        syncAvatarPreview(compressed);
+      };
+      reader.readAsDataURL(file);
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      localStorage.setItem("schrewizium_sound", soundEnabled ? "on" : "off");
-      applySoundState();
-      if (soundEnabled) playNotifChime();
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("imageLightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("imageLightbox").classList.add("hidden");
+      document.getElementById("lightboxImg").src = "";
     }
 
     function showToast(title, body, jumpKind = null, jumpTarget = null) {
@@ -718,7 +1039,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("hidden");
         pendingToastTarget = null;
-      }, 3800);
+      }, 4000);
     }
 
     function handleToastClick() {
@@ -736,17 +1057,11 @@
       if (side === "left") {
         const opening = !left.classList.contains("open");
         closeAllDrawers();
-        if (opening) {
-          left.classList.add("open");
-          backdrop.classList.add("open");
-        }
+        if (opening) { left.classList.add("open"); backdrop.classList.add("open"); }
       } else {
         const opening = !right.classList.contains("open");
         closeAllDrawers();
-        if (opening) {
-          right.classList.add("open");
-          backdrop.classList.add("open");
-        }
+        if (opening) { right.classList.add("open"); backdrop.classList.add("open"); }
       }
     }
 
@@ -771,18 +1086,6 @@
       );
     }
 
-    function applySavedTheme() {
-      const saved = localStorage.getItem("schrewizium_theme") || "dark";
-      document.documentElement.setAttribute("data-theme", saved);
-      document.getElementById("themeToggle").textContent = saved === "dark" ? "Light Mode" : "Dark Mode";
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
-      const next = cur === "dark" ? "light" : "dark";
-      localStorage.setItem("schrewizium_theme", next);
-      applySavedTheme();
-    }
-
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("tabRegister").className = mode === "register" ? "btn-primary" : "btn-ghost";
@@ -793,18 +1096,9 @@
     function validateUsernameLive(val, errElId) {
       const el = document.getElementById(errElId);
       if (!val) { el.textContent = ""; return false; }
-      if (/\s/.test(val)) {
-        el.textContent = "You cannot use spaces in your username.";
-        return false;
-      }
-      if (!/^[a-zA-Z0-9_.]*$/.test(val)) {
-        el.textContent = "You cannot use special symbols. Only letters, numbers, '_' and '.' are allowed.";
-        return false;
-      }
-      if (val.length < 2 || val.length > 20) {
-        el.textContent = "Username must be between 2 and 20 characters.";
-        return false;
-      }
+      if (/\s/.test(val)) { el.textContent = "You cannot use spaces in your username."; return false; }
+      if (!/^[a-zA-Z0-9_.]*$/.test(val)) { el.textContent = "Only letters, numbers, '_' and '.' are allowed."; return false; }
+      if (val.length < 2 || val.length > 20) { el.textContent = "Username must be between 2 and 20 characters."; return false; }
       el.textContent = "";
       return true;
     }
@@ -837,6 +1131,7 @@
         lastSyncSignature = "";
         lastIncomingCount = null;
         lastIncomingReqCount = null;
+        lastMentionAlertKey = null;
         await syncNow();
       } catch (err) {
         document.getElementById("authError").textContent = err.message;
@@ -847,8 +1142,6 @@
       await api("/api/logout", {});
       closeProfileModal();
       closeAllDrawers();
-      lastIncomingCount = null;
-      lastIncomingReqCount = null;
       document.getElementById("authModal").classList.remove("hidden");
     }
 
@@ -897,7 +1190,7 @@
             ${!isMe ? `<button class="btn-primary" style="flex:1;" onclick="closeUserPopout(); switchView('dm','${esc(u.id)}')">Send DM</button>` : ""}
             <button class="btn-ghost" style="flex:1;" onclick="closeUserPopout(); insertMention('${esc(u.username)}')">@Mention</button>
             ${!isMe && !isFriend ? `<button class="btn-ghost" onclick="sendFriendReq('${esc(u.username)}'); closeUserPopout()">Add Friend</button>` : ""}
-            ${isMe ? `<button class="btn-ghost" onclick="closeUserPopout(); openProfileModal()">Edit Profile</button>` : ""}
+            ${isMe ? `<button class="btn-ghost" closeUserPopout(); openProfileModal()">Edit Profile</button>` : ""}
           </div>
         </div>
       `;
@@ -912,9 +1205,11 @@
       if (currentKind !== kind || currentTarget !== target) {
         cancelReply();
         cancelEdit();
-        clearPendingImage();
+        clearPendingAttachment();
         closeMentionPopup();
         openEmojiMsgId = null;
+        selectedSquare = null;
+        validSquares = [];
       }
       currentKind = kind;
       currentTarget = target;
@@ -924,6 +1219,7 @@
       if (kind === "friends") document.getElementById("navFriends").classList.add("active");
       if (kind === "bulletin") document.getElementById("navBulletin").classList.add("active");
       if (kind === "polls") document.getElementById("navPolls").classList.add("active");
+      if (kind === "chess") document.getElementById("navChess").classList.add("active");
       syncNow();
     }
 
@@ -931,12 +1227,15 @@
       if (!appState?.me) return;
       closeAllDrawers();
       const me = appState.me;
+      pendingAvatarDataUrl = null;
+      document.getElementById("profAvatarFile").value = "";
       document.getElementById("profUsername").value = me.username || "";
       document.getElementById("profNewPassword").value = "";
       document.getElementById("profStatus").value = me.status || "online";
       document.getElementById("profCustomStatus").value = me.custom_status || "";
       document.getElementById("profPronouns").value = me.pronouns || "";
-      document.getElementById("profAvatar").value = me.avatar || "";
+      document.getElementById("profAvatar").value = me.avatar && !me.avatar.startsWith("data:") ? me.avatar : "";
+      syncAvatarPreview(me.avatar || "");
       document.getElementById("profBio").value = me.bio || "";
       document.getElementById("profBanner").value = me.banner_color || "#2b2d31";
       document.getElementById("profileBannerPreview").style.background = me.banner_color || "#2b2d31";
@@ -951,6 +1250,11 @@
     async function saveProfile() {
       const uname = document.getElementById("profUsername").value.trim();
       if (!validateUsernameLive(uname, "profError")) return;
+      const typedAvatar = document.getElementById("profAvatar").value.trim();
+      const finalAvatar = pendingAvatarDataUrl !== null
+        ? pendingAvatarDataUrl
+        : (typedAvatar === "(Uploaded image ready)" ? appState.me.avatar : typedAvatar);
+
       try {
         await api("/api/profile", {
           username: uname,
@@ -958,10 +1262,11 @@
           status: document.getElementById("profStatus").value,
           custom_status: document.getElementById("profCustomStatus").value.trim(),
           pronouns: document.getElementById("profPronouns").value.trim(),
-          avatar: document.getElementById("profAvatar").value.trim(),
+          avatar: finalAvatar,
           bio: document.getElementById("profBio").value.trim(),
           banner_color: document.getElementById("profBanner").value,
         });
+        pendingAvatarDataUrl = null;
         document.getElementById("profNewPassword").value = "";
         document.getElementById("profSaved").textContent = "Profile updated.";
         lastSyncSignature = "";
@@ -1028,41 +1333,80 @@
       await syncNow();
     }
 
+    /* GROUP CHATS: PRIVATE CREATE, ADD MEMBERS, JOIN/LEAVE HALL */
     function openGCModal() {
       closeAllDrawers();
       document.getElementById("gcNameInput").value = "";
-      document.getElementById("gcPublicCheck").checked = true;
-      toggleGCMemberPicker();
       const box = document.getElementById("gcFriendCheckboxes");
-      const friends = appState?.friends || [];
-      box.innerHTML = friends.length
-        ? friends.map(f => `
-            <label class="row" style="font-size:13px; padding:4px 6px; background:var(--bg-input); border-radius:6px;">
-              <input type="checkbox" value="${f.id}" class="gc-friend-chk" />
-              <span>@${esc(f.username)}</span>
+      const others = Object.values(appState?.users || {}).filter(u => u.id !== appState?.me?.id);
+      box.innerHTML = others.length
+        ? others.map(u => `
+            <label class="row" style="font-size:13px; padding:5px 8px; background:var(--bg-input); border-radius:6px;">
+              <input type="checkbox" value="${u.id}" class="gc-friend-chk" />
+              <span>@${esc(u.username)}</span>
             </label>
           `).join("")
-        : `<span style="font-size:12px; color:var(--text-muted);">Add friends first to create a private group.</span>`;
+        : `<span style="font-size:12px; color:var(--text-muted);">No other registered users yet.</span>`;
       document.getElementById("gcModal").classList.remove("hidden");
     }
     function closeGCModal() {
       document.getElementById("gcModal").classList.add("hidden");
     }
-    function toggleGCMemberPicker() {
-      const isPub = document.getElementById("gcPublicCheck").checked;
-      document.getElementById("gcMemberPicker").classList.toggle("hidden", isPub);
-    }
     async function submitCreateGC() {
       const name = document.getElementById("gcNameInput").value.trim();
       if (!name) return;
-      const isPublic = document.getElementById("gcPublicCheck").checked;
       const members = Array.from(document.querySelectorAll(".gc-friend-chk:checked")).map(c => c.value);
-      const res = await api("/api/gcs/create", { name, is_public: isPublic, members });
+      const res = await api("/api/gcs/create", { name, members });
       closeGCModal();
       if (res.gc_id) switchView("gc", res.gc_id);
       else await syncNow();
     }
 
+    function openAddMemberModal() {
+      if (currentKind !== "gc" || !appState) return;
+      const existingIds = new Set((appState.active?.members || []).map(m => m.id));
+      const candidates = Object.values(appState.users || {}).filter(u => !existingIds.has(u.id));
+      const list = document.getElementById("addMemberList");
+      list.innerHTML = candidates.length
+        ? candidates.map(u => `
+            <label class="row" style="font-size:13px; padding:6px 8px; background:var(--bg-input); border-radius:6px;">
+              <input type="checkbox" value="${u.id}" class="add-gc-chk" />
+              <span>@${esc(u.username)}</span>
+            </label>
+          `).join("")
+        : `<span style="font-size:12px; color:var(--text-muted);">Everyone is already in this private GC!</span>`;
+      document.getElementById("addMemberModal").classList.remove("hidden");
+    }
+    function closeAddMemberModal() {
+      document.getElementById("addMemberModal").classList.add("hidden");
+    }
+    async function submitAddMembers() {
+      const members = Array.from(document.querySelectorAll(".add-gc-chk:checked")).map(c => c.value);
+      if (members.length) {
+        await api("/api/gcs/add_members", { gc_id: currentTarget, members });
+      }
+      closeAddMemberModal();
+      lastSyncSignature = "";
+      await syncNow();
+    }
+
+    async function joinGC(gcId) {
+      await api("/api/gcs/join", { gc_id: gcId });
+      lastSyncSignature = "";
+      await syncNow();
+    }
+
+    async function leaveGC(gcId) {
+      await api("/api/gcs/leave", { gc_id: gcId });
+      lastSyncSignature = "";
+      if (gcId !== "gc_hall") {
+        switchView("friends", "friends");
+      } else {
+        await syncNow();
+      }
+    }
+
+    /* MESSAGES */
     function jumpToMessage(msgId) {
       const el = document.getElementById("msg_" + msgId);
       if (!el) return;
@@ -1213,7 +1557,7 @@
       if (e.key === "Escape") {
         cancelReply();
         cancelEdit();
-        clearPendingImage();
+        clearPendingAttachment();
         return;
       }
       if (e.key === "Enter" && !e.shiftKey) {
@@ -1235,13 +1579,14 @@
       const input = document.getElementById("chatInput");
       let text = input.value.trim();
       let imageToSend = pendingImageSrc;
+      const fileToSend = pendingFileObj;
 
-      if (!imageToSend && IMAGE_URL_RE.test(text)) {
+      if (!imageToSend && !fileToSend && IMAGE_URL_RE.test(text)) {
         imageToSend = text;
         text = "";
       }
 
-      if (!text && !imageToSend) return;
+      if (!text && !imageToSend && !fileToSend) return;
       if (!appState?.me) return;
 
       const isEdit = Boolean(editingMsg);
@@ -1250,7 +1595,7 @@
 
       if (isEdit) cancelEdit();
       else cancelReply();
-      clearPendingImage();
+      clearPendingAttachment();
       closeMentionPopup();
       input.value = "";
 
@@ -1266,6 +1611,7 @@
             author_username: appState.me.username,
             text,
             image: imageToSend,
+            file: fileToSend,
             ts: Date.now(),
             edited: false,
             reply_to: replySnapshot,
@@ -1289,6 +1635,7 @@
           target_id: currentTarget,
           text,
           image: imageToSend,
+          file: fileToSend,
           reply_to: replySnapshot ? replySnapshot.id : null,
         });
       }
@@ -1323,6 +1670,7 @@
       });
     }
 
+    /* BULLETIN & POLLS */
     async function createBulletin() {
       const title = document.getElementById("bulTitle").value.trim();
       const body = document.getElementById("bulBody").value.trim();
@@ -1357,26 +1705,224 @@
       await syncNow();
     }
 
+    /* ---------------- CHESS ENGINE ---------------- */
+    function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+
+    function pseudoMoves(board, r, c) {
+      const piece = board[r][c];
+      if (!piece) return [];
+      const side = piece[0];
+      const kind = piece[1];
+      const enemy = side === "w" ? "b" : "w";
+      const moves = [];
+
+      if (kind === "P") {
+        const dir = side === "w" ? -1 : 1;
+        const startRow = side === "w" ? 6 : 1;
+        if (inBounds(r + dir, c) && !board[r + dir][c]) {
+          moves.push([r + dir, c]);
+          if (r === startRow && !board[r + 2 * dir][c]) {
+            moves.push([r + 2 * dir, c]);
+          }
+        }
+        for (const dc of [-1, 1]) {
+          if (inBounds(r + dir, c + dc) && board[r + dir][c + dc]?.startsWith(enemy)) {
+            moves.push([r + dir, c + dc]);
+          }
+        }
+      } else if (kind === "N") {
+        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (inBounds(nr, nc) && !board[nr][nc]?.startsWith(side)) moves.push([nr, nc]);
+        }
+      } else if (kind === "K") {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (!dr && !dc) continue;
+            const nr = r + dr, nc = c + dc;
+            if (inBounds(nr, nc) && !board[nr][nc]?.startsWith(side)) moves.push([nr, nc]);
+          }
+        }
+      } else {
+        const dirs = [];
+        if (kind === "R" || kind === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        if (kind === "B" || kind === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        for (const [dr, dc] of dirs) {
+          let nr = r + dr, nc = c + dc;
+          while (inBounds(nr, nc)) {
+            if (!board[nr][nc]) {
+              moves.push([nr, nc]);
+            } else {
+              if (board[nr][nc].startsWith(enemy)) moves.push([nr, nc]);
+              break;
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      }
+      return moves;
+    }
+
+    function cloneBoard(b) { return b.map(row => [...row]); }
+
+    function applyMoveLocal(board, fr, to) {
+      const nb = cloneBoard(board);
+      let piece = nb[fr[0]][fr[1]];
+      nb[fr[0]][fr[1]] = "";
+      if (piece === "wP" && to[0] === 0) piece = "wQ";
+      if (piece === "bP" && to[0] === 7) piece = "bQ";
+      nb[to[0]][to[1]] = piece;
+      return nb;
+    }
+
+    function isKingInCheck(board, side) {
+      let kr = -1, kc = -1;
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c] === side + "K") { kr = r; kc = c; }
+        }
+      }
+      if (kr === -1) return true;
+      const enemy = side === "w" ? "b" : "w";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c]?.startsWith(enemy)) {
+            if (pseudoMoves(board, r, c).some(([mr, mc]) => mr === kr && mc === kc)) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function legalMovesFor(board, r, c) {
+      const piece = board[r][c];
+      if (!piece) return [];
+      const side = piece[0];
+      return pseudoMoves(board, r, c).filter(([tr, tc]) => {
+        const nb = applyMoveLocal(board, [r, c], [tr, tc]);
+        return !isKingInCheck(nb, side);
+      });
+    }
+
+    function hasAnyLegalMove(board, side) {
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (board[r][c]?.startsWith(side) && legalMovesFor(board, r, c).length > 0) return true;
+        }
+      }
+      return false;
+    }
+
+    async function sendChessInvite() {
+      const sel = document.getElementById("chessOpponentSelect");
+      const oppId = sel?.value;
+      if (!oppId) return;
+      const res = await api("/api/chess/invite", { opponent_id: oppId });
+      if (res.game_id) activeChessGameId = res.game_id;
+      lastSyncSignature = "";
+      await syncNow();
+    }
+
+    async function respondChess(gameId, action) {
+      await api("/api/chess/respond", { game_id: gameId, action });
+      if (action === "accept") activeChessGameId = gameId;
+      selectedSquare = null;
+      validSquares = [];
+      lastSyncSignature = "";
+      await syncNow();
+    }
+
+    async function onChessSquareClick(gameId, r, c) {
+      const game = (appState?.chess_games || []).find(g => g.id === gameId);
+      if (!game || game.status !== "active" || !appState?.me) return;
+      const mySide = game.white_id === appState.me.id ? "w" : (game.black_id === appState.me.id ? "b" : null);
+      if (!mySide || game.turn !== mySide) return;
+
+      const board = game.board;
+      const clickedPiece = board[r][c];
+
+      // Check if clicking a valid destination for already-selected piece
+      if (selectedSquare && validSquares.some(([vr, vc]) => vr === r && vc === c)) {
+        const fr = selectedSquare;
+        const to = [r, c];
+        const nextBoard = applyMoveLocal(board, fr, to);
+        const oppSide = mySide === "w" ? "b" : "w";
+        const oppHasMoves = hasAnyLegalMove(nextBoard, oppSide);
+        const oppInCheck = isKingInCheck(nextBoard, oppSide);
+        let winner = null;
+        let reason = "";
+        if (!oppHasMoves) {
+          if (oppInCheck) {
+            winner = mySide;
+            reason = "Checkmate!";
+          } else {
+            winner = "draw";
+            reason = "Stalemate!";
+          }
+        }
+
+        selectedSquare = null;
+        validSquares = [];
+        game.board = nextBoard;
+        game.turn = oppSide;
+        renderUI(appState);
+
+        await api("/api/chess/move", {
+          game_id: gameId,
+          from: fr,
+          to,
+          board: nextBoard,
+          next_turn: oppSide,
+          winner,
+          reason,
+        });
+        lastSyncSignature = "";
+        await syncNow();
+        return;
+      }
+
+      if (clickedPiece && clickedPiece.startsWith(mySide)) {
+        selectedSquare = [r, c];
+        validSquares = legalMovesFor(board, r, c);
+      } else {
+        selectedSquare = null;
+        validSquares = [];
+      }
+      renderUI(appState);
+    }
+
+    /* NOTIFICATIONS & CHURCH BELL ON @MENTION */
     function checkNotifications(data) {
       const meId = data.me?.id;
       if (!meId) return;
 
-      const unreadGcs = (data.gcs || []).filter(g => g.unread || g.mention_unread);
+      const unreadGcs = (data.gcs || []).filter(g => g.joined && (g.unread || g.mention_unread));
+      const mentionGcs = unreadGcs.filter(g => g.mention_unread);
       const unreadDms = (data.dms || []).filter(d => d.unread);
       const totalNewRooms = unreadGcs.length + unreadDms.length;
       const reqCount = (data.incoming || []).length;
 
+      // Ring church bell chime specifically when mentioned
+      if (mentionGcs.length > 0) {
+        const key = mentionGcs.map(g => g.id).sort().join(",");
+        if (lastMentionAlertKey !== key) {
+          lastMentionAlertKey = key;
+          playChurchBellChime();
+          showToast("You Were Mentioned!", `@${data.me.username} was tagged in #${mentionGcs[0].name}`, "gc", mentionGcs[0].id);
+        }
+      } else {
+        lastMentionAlertKey = null;
+      }
+
       if (lastIncomingCount !== null && totalNewRooms > lastIncomingCount) {
-        playNotifChime();
         if (unreadDms.length) {
           const d = unreadDms[0];
           showToast("New Direct Message", `@${d.user.username} sent a message`, "dm", d.user.id);
-        } else if (unreadGcs.length) {
+        } else if (unreadGcs.length && !mentionGcs.length) {
           const g = unreadGcs[0];
           showToast("New Group Message", `New activity in #${g.name}`, "gc", g.id);
         }
       } else if (lastIncomingReqCount !== null && reqCount > lastIncomingReqCount) {
-        playNotifChime();
         showToast("Friend Request", "You have a new incoming friend request", "friends", "friends");
       }
 
@@ -1400,15 +1946,27 @@
         reqBadge.classList.add("hidden");
       }
 
+      const pendingChess = (data.chess_games || []).filter(g => g.status === "pending" && g.black_id === me.id);
+      const chessBadge = document.getElementById("chessBadge");
+      if (pendingChess.length > 0) {
+        chessBadge.textContent = pendingChess.length;
+        chessBadge.classList.remove("hidden");
+      } else {
+        chessBadge.classList.add("hidden");
+      }
+
       const gcList = document.getElementById("gcList");
       gcList.innerHTML = data.gcs.map(g => {
         const showNew = currentKind !== "gc" || currentTarget !== g.id ? Boolean(g.unread || g.mention_unread) : false;
+        const statusTag = g.is_public
+          ? (g.joined ? '<span class="tag-pill">PUBLIC</span>' : '<span class="tag-pill">JOIN</span>')
+          : '<span class="tag-pill">PRIVATE</span>';
         return `
           <div class="nav-item ${currentKind==='gc' && currentTarget===g.id ? 'active' : ''}" onclick="switchView('gc','${g.id}')">
             <span># ${esc(g.name)}</span>
             <span class="row" style="gap:5px;">
               ${showNew ? '<span class="badge">NEW</span>' : ''}
-              <span style="font-size:11px; color:var(--text-muted);">${g.member_count}</span>
+              ${statusTag}
             </span>
           </div>
         `;
@@ -1441,6 +1999,8 @@
       const center = document.getElementById("centerScroll");
       const composerWrap = document.getElementById("composerWrap");
       const typingBar = document.getElementById("typingBar");
+      const headerActions = document.getElementById("headerRoomActions");
+      headerActions.innerHTML = "";
 
       if (currentKind === "friends") {
         document.getElementById("headerTitle").textContent = "Friends";
@@ -1517,6 +2077,29 @@
         const gcObj = data.gcs.find(g => g.id === currentTarget);
         const dmObj = data.users[currentTarget];
         document.getElementById("headerTitle").textContent = currentKind === "gc" ? `# ${gcObj?.name || currentTarget}` : `@${dmObj?.username || "DM"}`;
+
+        if (currentKind === "gc" && gcObj) {
+          if (!gcObj.joined) {
+            composerWrap.classList.add("hidden");
+            typingBar.classList.add("hidden");
+            center.innerHTML = `
+              <div class="card" style="text-align:center; padding:28px 18px; max-width:440px; margin:24px auto;">
+                <h3 style="margin-bottom:6px;">Welcome to # ${esc(gcObj.name)}</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+                  You haven't joined ${esc(gcObj.name)} yet. Join to read and send messages with ${gcObj.member_count} member${gcObj.member_count === 1 ? '' : 's'}.
+                </p>
+                <button class="btn-primary" onclick="joinGC('${esc(gcObj.id)}')">Join # ${esc(gcObj.name)}</button>
+              </div>
+            `;
+            return;
+          } else {
+            headerActions.innerHTML = `
+              ${!gcObj.is_public ? `<button class="btn-ghost" onclick="openAddMemberModal()">+ Add</button>` : ""}
+              <button class="btn-danger" onclick="leaveGC('${esc(gcObj.id)}')">Leave</button>
+            `;
+          }
+        }
+
         composerWrap.classList.remove("hidden");
         typingBar.classList.remove("hidden");
         const typers = data.active?.typing || [];
@@ -1541,6 +2124,16 @@
 
           const imgHtml = m.image
             ? `<img src="${esc(m.image)}" class="msg-image" onclick="openLightbox(this.src)" alt="Shared image" />`
+            : "";
+
+          const fileHtml = m.file && m.file.data
+            ? `<a class="file-card" href="${esc(m.file.data)}" download="${esc(m.file.name || 'file')}">
+                 <span>📎</span>
+                 <div>
+                   <div style="font-weight:700;">${esc(m.file.name || 'Download file')}</div>
+                   <div style="font-size:11px; color:var(--text-muted);">${Math.max(1, Math.round((m.file.size || 0) / 1024))} KB • Click to download</div>
+                 </div>
+               </a>`
             : "";
 
           const textHtml = m.text
@@ -1575,12 +2168,13 @@
                 </div>
                 ${textHtml}
                 ${imgHtml}
+                ${fileHtml}
                 ${reactionsHtml}
                 ${pickerHtml}
               </div>
               <div class="msg-actions">
                 <button class="msg-act-btn" onclick="toggleEmojiPicker('${m.id}')" title="React">+😀</button>
-                <button class="msg-act-btn" onclick="startReply('${m.id}', '${esc(sender.username)}', ${JSON.stringify(m.text || 'Image')})">Reply</button>
+                <button class="msg-act-btn" onclick="startReply('${m.id}', '${esc(sender.username)}', ${JSON.stringify(m.text || m.file?.name || 'Attachment')})">Reply</button>
                 ${isMine ? `
                   <button class="msg-act-btn" onclick="startEdit('${m.id}', ${JSON.stringify(m.text || '')})">Edit</button>
                   <button class="msg-act-btn del" onclick="deleteChatMessage('${m.id}')">Delete</button>
@@ -1590,14 +2184,120 @@
           `;
         }).join("") : `<p style="color:var(--text-muted); font-size:13px;">No messages in this room yet. Say hello!</p>`;
         if (wasAtBottom) center.scrollTop = center.scrollHeight;
+      } else if (currentKind === "chess") {
+        document.getElementById("headerTitle").textContent = "Minigames • Chess";
+        composerWrap.classList.add("hidden");
+        typingBar.classList.add("hidden");
+
+        const others = users.filter(u => u.id !== me.id);
+        const games = data.chess_games || [];
+        if (!activeChessGameId && games.length) {
+          const activeOne = games.find(g => g.status === "active") || games[0];
+          activeChessGameId = activeOne.id;
+        }
+        const curGame = games.find(g => g.id === activeChessGameId) || games[0] || null;
+
+        let boardSection = "";
+        if (curGame) {
+          const wUser = data.users[curGame.white_id] || { username: "White" };
+          const bUser = data.users[curGame.black_id] || { username: "Black" };
+          const mySide = curGame.white_id === me.id ? "w" : "b";
+          const isMyTurn = curGame.status === "active" && curGame.turn === mySide;
+          const rowsOrder = mySide === "b" ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+          const colsOrder = mySide === "b" ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+
+          let statusText = "";
+          if (curGame.status === "pending") {
+            statusText = curGame.black_id === me.id
+              ? `@${wUser.username} invited you to a Chess match!`
+              : `Waiting for @${bUser.username} to accept your invite...`;
+          } else if (curGame.status === "finished") {
+            const winName = curGame.winner === "w" ? `@${wUser.username}` : (curGame.winner === "b" ? `@${bUser.username}` : "Draw");
+            statusText = `Match Over • ${curGame.reason} (${curGame.winner === "draw" ? "Draw" : "Winner: " + winName})`;
+          } else {
+            statusText = isMyTurn ? `Your Turn (${mySide === "w" ? "White" : "Black"})` : `Waiting for @${curGame.turn === "w" ? wUser.username : bUser.username}...`;
+          }
+
+          boardSection = `
+            <div class="card" style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+              <div class="row" style="justify-content:space-between; width:100%; flex-wrap:wrap;">
+                <div>
+                  <strong>♔ @${esc(wUser.username)}</strong> <span style="color:var(--text-muted);">vs</span> <strong>♚ @${esc(bUser.username)}</strong>
+                </div>
+                <div class="row">
+                  ${curGame.status === "pending" && curGame.black_id === me.id ? `
+                    <button class="btn-primary" onclick="respondChess('${curGame.id}','accept')">Accept</button>
+                    <button class="btn-danger" onclick="respondChess('${curGame.id}','decline')">Decline</button>
+                  ` : ""}
+                  ${curGame.status === "pending" && curGame.white_id === me.id ? `
+                    <button class="btn-ghost" onclick="respondChess('${curGame.id}','cancel')">Cancel Invite</button>
+                  ` : ""}
+                  ${curGame.status === "active" ? `
+                    <button class="btn-danger" onclick="respondChess('${curGame.id}','resign')">Resign</button>
+                  ` : ""}
+                </div>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:var(--accent);">${esc(statusText)}</div>
+              <div class="chess-board">
+                ${rowsOrder.map(r => colsOrder.map(c => {
+                  const isLight = (r + c) % 2 === 0;
+                  const piece = curGame.board?.[r]?.[c] || "";
+                  const isSel = selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c;
+                  const isValid = validSquares.some(([vr, vc]) => vr === r && vc === c);
+                  const isLast = curGame.last_move && (
+                    (curGame.last_move.from?.[0] === r && curGame.last_move.from?.[1] === c) ||
+                    (curGame.last_move.to?.[0] === r && curGame.last_move.to?.[1] === c)
+                  );
+                  return `
+                    <div class="chess-sq ${isLight ? 'light' : 'dark'} ${isSel ? 'selected' : ''} ${isLast ? 'last-move' : ''}"
+                         onclick="onChessSquareClick('${curGame.id}', ${r}, ${c})">
+                      ${piece ? `<span class="${piece[0] === 'w' ? 'piece-w' : 'piece-b'}">${PIECE_UNICODE[piece] || ''}</span>` : ''}
+                      ${isValid ? `<span class="chess-dot"></span>` : ''}
+                    </div>
+                  `;
+                }).join("")).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        center.innerHTML = `
+          <div class="card">
+            <h3 style="margin-bottom:6px;">♟️ Challenge a Player to Chess</h3>
+            <div class="row" style="flex-wrap:wrap;">
+              <select id="chessOpponentSelect" style="flex:1; min-width:160px;">
+                ${others.length
+                  ? others.map(u => `<option value="${esc(u.id)}">@${esc(u.username)}</option>`).join("")
+                  : `<option value="">No other players online</option>`}
+              </select>
+              <button class="btn-primary" onclick="sendChessInvite()">Invite to Match</button>
+            </div>
+          </div>
+          ${boardSection}
+          ${games.length > 1 ? `
+            <div class="card">
+              <h4 style="margin-bottom:6px;">Your Chess Matches (${games.length})</h4>
+              ${games.map(g => {
+                const wName = data.users[g.white_id]?.username || "White";
+                const bName = data.users[g.black_id]?.username || "Black";
+                return `
+                  <div class="row" style="justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border);">
+                    <span style="font-size:13px;">@${esc(wName)} vs @${esc(bName)} (${esc(g.status)})</span>
+                    <button class="btn-ghost" onclick="activeChessGameId='${g.id}'; selectedSquare=null; validSquares=[]; renderUI(appState)">Open</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        `;
       } else if (currentKind === "bulletin") {
         document.getElementById("headerTitle").textContent = "Bulletin Board";
         composerWrap.classList.add("hidden");
         typingBar.classList.add("hidden");
         center.innerHTML = `
           <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-            <input id="bulTitle" placeholder="Announcement title..." maxlength="100" />
-            <textarea id="bulBody" rows="2" placeholder="Write announcement..." maxlength="1000"></textarea>
+            <input id="bulTitle" placeholder="Forum / announcement title..." maxlength="100" />
+            <textarea id="bulBody" rows="2" placeholder="Write post..." maxlength="1000"></textarea>
             <button class="btn-primary" style="align-self:flex-start;" onclick="createBulletin()">Post Bulletin</button>
           </div>
           ${(data.bulletin || []).length ? (data.bulletin || []).map(b => `
@@ -1668,11 +2368,12 @@
           incoming: data.incoming?.map(u => u.id),
           outgoing: data.outgoing?.map(u => u.id),
           dms: data.dms?.map(d => d.user.id + d.unread),
-          gcs: data.gcs?.map(g => g.id + g.member_count + g.unread + g.mention_unread),
-          msgs: data.active?.messages?.map(m => m.id + m.text + Boolean(m.image) + m.edited + JSON.stringify(m.reactions || {})),
+          gcs: data.gcs?.map(g => g.id + g.joined + g.member_count + g.unread + g.mention_unread),
+          msgs: data.active?.messages?.map(m => m.id + m.text + Boolean(m.image) + Boolean(m.file) + m.edited + JSON.stringify(m.reactions || {})),
           typing: data.active?.typing,
           bulletin: data.bulletin?.map(b => b.id),
           polls: data.polls?.map(p => p.id + p.options?.map(o => o.votes?.length).join(",")),
+          chess: data.chess_games?.map(g => g.id + g.status + g.turn + g.move_count + g.winner),
         });
         if (sig === lastSyncSignature) return;
         lastSyncSignature = sig;
@@ -1681,7 +2382,6 @@
     }
 
     applySavedTheme();
-    applySoundState();
     syncNow();
     setTimeout(dismissSplash, 900);
     setInterval(syncNow, 1500);

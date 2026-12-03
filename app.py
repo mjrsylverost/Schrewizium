@@ -29,6 +29,7 @@ USERNAME_RE = re.compile(r"^[a-zA-Z0-9_.]{2,20}$")
 VALID_STATUSES = {"online", "idle", "dnd", "invisible", "offline"}
 ALLOWED_REACTIONS = {"👍", "❤️", "😂", "🔥", "👀", "🫡"}
 MAX_IMAGE_CHARS = 950_000
+MAX_FILE_CHARS = 1_400_000
 
 
 def use_postgres() -> bool:
@@ -71,10 +72,10 @@ def init_db() -> None:
         conn.commit()
 
 
-def make_general_gc() -> dict[str, Any]:
+def make_hall_gc() -> dict[str, Any]:
     return {
-        "id": "gc_general",
-        "name": "general-lounge",
+        "id": "gc_hall",
+        "name": "Hall",
         "is_public": True,
         "owner_id": "system",
         "members": [],
@@ -86,14 +87,28 @@ def make_general_gc() -> dict[str, Any]:
     }
 
 
+def initial_chess_board() -> list[list[str]]:
+    return [
+        ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
+        ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
+        ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"],
+    ]
+
+
 def default_state() -> dict[str, Any]:
     return {
         "users": {},
         "username_map": {},
         "dms": {},
-        "gcs": {"gc_general": make_general_gc()},
+        "gcs": {"gc_hall": make_hall_gc()},
         "bulletin": [],
         "polls": [],
+        "chess_games": {},
     }
 
 
@@ -104,20 +119,41 @@ def normalize_state(loaded: dict[str, Any]) -> dict[str, Any]:
     loaded.setdefault("gcs", {})
     loaded.setdefault("bulletin", [])
     loaded.setdefault("polls", [])
-    if "gc_general" not in loaded["gcs"]:
-        loaded["gcs"]["gc_general"] = make_general_gc()
-    for room in loaded["gcs"].values():
+    loaded.setdefault("chess_games", {})
+
+    # Ensure only one public GC ("Hall") exists; migrate old gc_general if present
+    if "gc_hall" not in loaded["gcs"]:
+        if "gc_general" in loaded["gcs"]:
+            old = loaded["gcs"].pop("gc_general")
+            old["id"] = "gc_hall"
+            old["name"] = "Hall"
+            old["is_public"] = True
+            loaded["gcs"]["gc_hall"] = old
+        else:
+            loaded["gcs"]["gc_hall"] = make_hall_gc()
+
+    for gid, room in list(loaded["gcs"].items()):
+        if gid == "gc_hall":
+            room["name"] = "Hall"
+            room["is_public"] = True
+        else:
+            room["is_public"] = False
         room.setdefault("last_seen_ts", {})
         room.setdefault("mention_unread", {})
+        room.setdefault("members", [])
         for msg in room.get("messages", []):
             msg.setdefault("reactions", {})
             msg.setdefault("image", "")
+            msg.setdefault("file", None)
+
     for dm_room in loaded["dms"].values():
         dm_room.setdefault("last_seen_ts", {})
         dm_room.setdefault("unread_for", {})
         for msg in dm_room.get("messages", []):
             msg.setdefault("reactions", {})
             msg.setdefault("image", "")
+            msg.setdefault("file", None)
+
     return loaded
 
 
@@ -212,6 +248,20 @@ def sanitize_image_src(raw: Any) -> str:
     return ""
 
 
+def sanitize_file_attachment(raw: Any) -> dict[str, Any] | None:
+    if not isinstance(raw, dict):
+        return None
+    name = str(raw.get("name", "")).strip()[:120]
+    data = str(raw.get("data", "")).strip()
+    mime = str(raw.get("mime", "application/octet-stream")).strip()[:80]
+    size = int(raw.get("size", 0) or 0)
+    if not name or not data or not data.startswith("data:") or ";base64," not in data:
+        return None
+    if len(data) > MAX_FILE_CHARS:
+        return None
+    return {"name": name, "data": data, "mime": mime, "size": size}
+
+
 def dm_key(user_a: str, user_b: str) -> str:
     first, second = sorted([user_a, user_b])
     return f"dm_{first}_{second}"
@@ -244,7 +294,7 @@ def resolve_room(
         return state["dms"].get(dm_key(uid, target_id))
     if kind == "gc" and target_id:
         room = state["gcs"].get(target_id)
-        if room and (room.get("is_public") or uid in room.get("members", [])):
+        if room and uid in room.get("members", []):
             return room
     return None
 
@@ -341,7 +391,7 @@ def auth():
                 "password_hash": generate_password_hash(password),
                 "status": "online",
                 "custom_status": str(payload.get("custom_status", "")).strip()[:60],
-                "avatar": str(payload.get("avatar", "")).strip()[:300],
+                "avatar": sanitize_image_src(payload.get("avatar", "")),
                 "bio": str(payload.get("bio", "")).strip()[:200],
                 "banner_color": str(payload.get("banner_color", "#2b2d31")).strip()[:20],
                 "pronouns": str(payload.get("pronouns", "")).strip()[:30],
@@ -352,10 +402,7 @@ def auth():
             state["users"][uid] = user
             state["username_map"][lower_key] = uid
 
-        for room in state["gcs"].values():
-            if room.get("is_public") and uid not in room["members"]:
-                room["members"].append(uid)
-
+        # Note: Users do NOT auto-join Hall at first; they join manually
         save_state(state)
         session["user_id"] = uid
         return jsonify({"user": public_user(user)})
@@ -422,41 +469,21 @@ def update_profile():
             me["status"] = status
 
         me["custom_status"] = str(payload.get("custom_status", me.get("custom_status", "")))[:60]
-        me["avatar"] = str(payload.get("avatar", me.get("avatar", "")))[:300]
+        if "avatar" in payload:
+            raw_av = str(payload.get("avatar", "")).strip()
+            if not raw_av:
+                me["avatar"] = ""
+            else:
+                clean_av = sanitize_image_src(raw_av)
+                if not clean_av:
+                    return jsonify({"error": "Avatar image is too large or invalid."}), 400
+                me["avatar"] = clean_av
         me["bio"] = str(payload.get("bio", me.get("bio", "")))[:200]
         me["banner_color"] = str(payload.get("banner_color", me.get("banner_color", "#2b2d31")))[:20]
         me["pronouns"] = str(payload.get("pronouns", me.get("pronouns", "")))[:30]
 
         save_state(state)
         return jsonify({"user": public_user(me)})
-
-
-@app.route("/api/users/search")
-def search_users():
-    query = clean_username(request.args.get("q", "")).lower()
-    with STATE_LOCK:
-        state = load_state()
-        me = current_user(state)
-        if not me:
-            return jsonify({"results": []})
-
-        matches = []
-        for user in state["users"].values():
-            if user["id"] == me["id"]:
-                continue
-            if not query or query in user["username"].lower():
-                relation = "none"
-                if user["id"] in me["friends"]:
-                    relation = "friend"
-                elif user["id"] in me["outgoing"]:
-                    relation = "outgoing"
-                elif user["id"] in me["incoming"]:
-                    relation = "incoming"
-                entry = public_user(user)
-                entry["relation"] = relation
-                matches.append(entry)
-
-        return jsonify({"results": matches[:25]})
 
 
 @app.route("/api/friends/request", methods=["POST"])
@@ -552,7 +579,6 @@ def respond_friend_request():
 def create_gc():
     payload = request.get_json(silent=True) or {}
     name = re.sub(r"\s+", "-", str(payload.get("name", "")).strip())[:30]
-    is_public = bool(payload.get("is_public", True))
     requested_members = payload.get("members", [])
     if not name:
         return jsonify({"error": "Group chat name is required."}), 400
@@ -563,9 +589,10 @@ def create_gc():
         if not me:
             return jsonify({"error": "Not logged in."}), 401
 
+        # All user-created GCs are private; Hall is the sole public GC
         gc_id = f"gc_{uuid.uuid4().hex[:10]}"
-        members = list(state["users"].keys()) if is_public else [me["id"]]
-        if not is_public and isinstance(requested_members, list):
+        members = [me["id"]]
+        if isinstance(requested_members, list):
             for member_id in requested_members:
                 if member_id in state["users"] and member_id not in members:
                     members.append(member_id)
@@ -573,7 +600,7 @@ def create_gc():
         state["gcs"][gc_id] = {
             "id": gc_id,
             "name": name,
-            "is_public": is_public,
+            "is_public": False,
             "owner_id": me["id"],
             "members": members,
             "messages": [],
@@ -584,6 +611,68 @@ def create_gc():
         }
         save_state(state)
         return jsonify({"gc_id": gc_id})
+
+
+@app.route("/api/gcs/join", methods=["POST"])
+def join_gc():
+    payload = request.get_json(silent=True) or {}
+    gc_id = payload.get("gc_id")
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        room = state["gcs"].get(gc_id)
+        if not room:
+            return jsonify({"error": "Group chat not found."}), 404
+        if me["id"] not in room["members"]:
+            room["members"].append(me["id"])
+        mark_room_seen(room, me["id"])
+        save_state(state)
+        return jsonify({"ok": True})
+
+
+@app.route("/api/gcs/leave", methods=["POST"])
+def leave_gc():
+    payload = request.get_json(silent=True) or {}
+    gc_id = payload.get("gc_id")
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        room = state["gcs"].get(gc_id)
+        if not room:
+            return jsonify({"error": "Group chat not found."}), 404
+        if me["id"] in room["members"]:
+            room["members"].remove(me["id"])
+        save_state(state)
+        return jsonify({"ok": True})
+
+
+@app.route("/api/gcs/add_members", methods=["POST"])
+def add_gc_members():
+    payload = request.get_json(silent=True) or {}
+    gc_id = payload.get("gc_id")
+    new_members = payload.get("members", [])
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        room = state["gcs"].get(gc_id)
+        if not room or room.get("is_public"):
+            return jsonify({"error": "Private group chat not found."}), 404
+        if me["id"] not in room["members"]:
+            return jsonify({"error": "You are not a member of this group chat."}), 403
+        added = 0
+        if isinstance(new_members, list):
+            for uid in new_members:
+                if uid in state["users"] and uid not in room["members"]:
+                    room["members"].append(uid)
+                    added += 1
+        save_state(state)
+        return jsonify({"ok": True, "added": added})
 
 
 @app.route("/api/typing", methods=["POST"])
@@ -629,7 +718,7 @@ def mark_read():
                 mark_room_seen(room, me["id"])
         elif kind == "gc" and target_id:
             room = state["gcs"].get(target_id)
-            if room:
+            if room and me["id"] in room["members"]:
                 room.setdefault("mention_unread", {})[me["id"]] = False
                 mark_room_seen(room, me["id"])
 
@@ -644,12 +733,15 @@ def send_message():
     target_id = payload.get("target_id")
     text = str(payload.get("text", "")).strip()
     image = sanitize_image_src(payload.get("image", ""))
+    file_att = sanitize_file_attachment(payload.get("file"))
     reply_to_id = payload.get("reply_to")
 
-    if not text and not image:
-        return jsonify({"error": "Message or image is required."}), 400
+    if not text and not image and not file_att:
+        return jsonify({"error": "Message, image, or file is required."}), 400
     if payload.get("image") and not image:
         return jsonify({"error": "Image is too large or unsupported."}), 400
+    if payload.get("file") and not file_att:
+        return jsonify({"error": "File is too large (max ~1 MB) or invalid."}), 400
 
     with STATE_LOCK:
         state = load_state()
@@ -677,10 +769,8 @@ def send_message():
             room = state["gcs"].get(target_id) if target_id else None
             if not room:
                 return jsonify({"error": "Group chat not found."}), 404
-            if room.get("is_public") and me["id"] not in room["members"]:
-                room["members"].append(me["id"])
             if me["id"] not in room["members"]:
-                return jsonify({"error": "Not a member of this group chat."}), 403
+                return jsonify({"error": "Join this group chat before sending messages."}), 403
         else:
             return jsonify({"error": "Invalid chat destination."}), 400
 
@@ -691,7 +781,7 @@ def send_message():
                     reply_snapshot = {
                         "id": existing["id"],
                         "author_username": existing["author_username"],
-                        "text": existing["text"][:140],
+                        "text": (existing["text"] or existing.get("file", {}).get("name") or "Attachment")[:140],
                     }
                     break
 
@@ -718,6 +808,7 @@ def send_message():
             "author_avatar": me.get("avatar", ""),
             "text": text[:2000],
             "image": image,
+            "file": file_att,
             "ts": msg_ts,
             "edited": False,
             "reply_to": reply_snapshot,
@@ -944,6 +1035,110 @@ def vote_poll():
         return jsonify({"error": "Poll or option not found."}), 404
 
 
+# ---------------- CHESS MINIGAME ----------------
+@app.route("/api/chess/invite", methods=["POST"])
+def chess_invite():
+    payload = request.get_json(silent=True) or {}
+    opponent_id = payload.get("opponent_id")
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        if not opponent_id or opponent_id not in state["users"] or opponent_id == me["id"]:
+            return jsonify({"error": "Choose a valid opponent."}), 400
+
+        game_id = f"ch_{uuid.uuid4().hex[:10]}"
+        state["chess_games"][game_id] = {
+            "id": game_id,
+            "white_id": me["id"],
+            "black_id": opponent_id,
+            "status": "pending",  # pending, active, finished
+            "turn": "w",
+            "board": initial_chess_board(),
+            "winner": None,
+            "reason": "",
+            "last_move": None,
+            "move_count": 0,
+            "updated_at": int(time.time() * 1000),
+        }
+        save_state(state)
+        return jsonify({"game_id": game_id})
+
+
+@app.route("/api/chess/respond", methods=["POST"])
+def chess_respond():
+    payload = request.get_json(silent=True) or {}
+    game_id = payload.get("game_id")
+    action = payload.get("action")
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        game = state["chess_games"].get(game_id)
+        if not game:
+            return jsonify({"error": "Game not found."}), 404
+        if me["id"] not in (game["white_id"], game["black_id"]):
+            return jsonify({"error": "Not a player in this match."}), 403
+
+        if action == "accept" and game["black_id"] == me["id"]:
+            game["status"] = "active"
+            game["updated_at"] = int(time.time() * 1000)
+        elif action in ("decline", "cancel"):
+            state["chess_games"].pop(game_id, None)
+        elif action == "resign" and game["status"] == "active":
+            game["status"] = "finished"
+            game["winner"] = "b" if me["id"] == game["white_id"] else "w"
+            game["reason"] = f"{me['username']} resigned"
+            game["updated_at"] = int(time.time() * 1000)
+
+        save_state(state)
+        return jsonify({"ok": True})
+
+
+@app.route("/api/chess/move", methods=["POST"])
+def chess_move():
+    payload = request.get_json(silent=True) or {}
+    game_id = payload.get("game_id")
+    fr = payload.get("from")
+    to = payload.get("to")
+    board = payload.get("board")
+    next_turn = payload.get("next_turn")
+    winner = payload.get("winner")
+    reason = str(payload.get("reason", ""))[:80]
+
+    with STATE_LOCK:
+        state = load_state()
+        me = current_user(state)
+        if not me:
+            return jsonify({"error": "Not logged in."}), 401
+        game = state["chess_games"].get(game_id)
+        if not game or game["status"] != "active":
+            return jsonify({"error": "Match is not active."}), 400
+
+        expected_uid = game["white_id"] if game["turn"] == "w" else game["black_id"]
+        if me["id"] != expected_uid:
+            return jsonify({"error": "Not your turn."}), 403
+
+        if not isinstance(board, list) or len(board) != 8:
+            return jsonify({"error": "Invalid board state."}), 400
+
+        game["board"] = board
+        game["last_move"] = {"from": fr, "to": to}
+        game["move_count"] = int(game.get("move_count", 0)) + 1
+        game["updated_at"] = int(time.time() * 1000)
+        if winner in ("w", "b", "draw"):
+            game["status"] = "finished"
+            game["winner"] = winner
+            game["reason"] = reason
+        else:
+            game["turn"] = "b" if game["turn"] == "w" else "w"
+
+        save_state(state)
+        return jsonify({"ok": True})
+
+
 @app.route("/api/sync")
 def sync():
     kind = request.args.get("kind", "friends")
@@ -955,10 +1150,6 @@ def sync():
         me = current_user(state)
         if not me:
             return jsonify({"authenticated": False})
-
-        for room in state["gcs"].values():
-            if room.get("is_public") and me["id"] not in room["members"]:
-                room["members"].append(me["id"])
 
         users_dir = {uid: public_user(u) for uid, u in state["users"].items()}
         friends = [users_dir[fid] for fid in me["friends"] if fid in users_dir]
@@ -992,20 +1183,30 @@ def sync():
 
         gc_list = []
         for room in state["gcs"].values():
-            if room.get("is_public") or me["id"] in room["members"]:
+            joined = me["id"] in room.get("members", [])
+            # Show Hall always (joined or unjoined), plus any private GC the user belongs to
+            if room.get("is_public") or joined:
                 is_current_gc = kind == "gc" and target_id == room["id"]
-                if is_current_gc:
+                if is_current_gc and joined:
                     mark_room_seen(room, me["id"])
                     room.setdefault("mention_unread", {})[me["id"]] = False
-                unread = False if is_current_gc else has_unseen_messages(room, me["id"])
+                unread = (
+                    False
+                    if (is_current_gc or not joined)
+                    else has_unseen_messages(room, me["id"])
+                )
                 gc_list.append(
                     {
                         "id": room["id"],
                         "name": room["name"],
                         "is_public": bool(room.get("is_public", False)),
+                        "joined": joined,
+                        "owner_id": room.get("owner_id", ""),
                         "unread": unread,
-                        "mention_unread": bool(room.get("mention_unread", {}).get(me["id"], False)),
-                        "member_count": len(room["members"]),
+                        "mention_unread": bool(
+                            joined and room.get("mention_unread", {}).get(me["id"], False)
+                        ),
+                        "member_count": len(room.get("members", [])),
                     }
                 )
 
@@ -1013,19 +1214,29 @@ def sync():
         active_members = []
         typing_users = []
         is_public = False
+        is_joined = False
 
         room = resolve_room(state, me["id"], kind, target_id)
         if kind == "dm" and target_id in users_dir:
             active_members = [users_dir[me["id"]], users_dir[target_id]]
-        elif kind == "gc" and room:
-            is_public = bool(room.get("is_public", False))
-            active_members = [users_dir[mid] for mid in room["members"] if mid in users_dir]
+            is_joined = True
+        elif kind == "gc" and target_id in state["gcs"]:
+            gc_room = state["gcs"][target_id]
+            is_public = bool(gc_room.get("is_public", False))
+            is_joined = me["id"] in gc_room.get("members", [])
+            active_members = [users_dir[mid] for mid in gc_room.get("members", []) if mid in users_dir]
 
-        if room:
+        if room and is_joined:
             active_messages = room.get("messages", [])
             for uid, last_ts in list(room.get("typing", {}).items()):
                 if uid != me["id"] and (now - last_ts) < 3.0 and uid in users_dir:
                     typing_users.append(users_dir[uid]["username"])
+
+        my_chess = []
+        for g in state.get("chess_games", {}).values():
+            if me["id"] in (g["white_id"], g["black_id"]):
+                my_chess.append(g)
+        my_chess.sort(key=lambda x: x.get("updated_at", 0), reverse=True)
 
         save_state(state)
         return jsonify(
@@ -1040,10 +1251,12 @@ def sync():
                 "gcs": gc_list,
                 "bulletin": state.get("bulletin", []),
                 "polls": state.get("polls", []),
+                "chess_games": my_chess[:20],
                 "active": {
                     "kind": kind,
                     "target_id": target_id,
                     "is_public": is_public,
+                    "is_joined": is_joined,
                     "messages": active_messages,
                     "members": active_members,
                     "typing": typing_users,
